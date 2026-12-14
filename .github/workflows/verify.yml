@@ -34,7 +34,7 @@ jobs:
         uses: ./.github/actions/install-dependencies
 
       - name: Set up Foundry
-        uses: wevm/actions/vendor/foundry-rs/foundry-toolchain/v1.9.2@b518cf981b50a4c745a8b7335fc693f34b108a75
+        uses: wevm/actions/vendor/foundry-rs/foundry-toolchain/v1.9.2@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Cache Tempo binary
         id: cache-tempo
