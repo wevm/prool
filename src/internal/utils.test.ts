@@ -73,3 +73,12 @@ test.each([
 ])('toFlagCase(%s) -> %s', (input, expected) => {
   expect(toFlagCase(input)).toBe(expected)
 })
+
+test('toArgs respects casing option for array values', () => {
+  expect(
+    toArgs({ fooBar: ['a', 'b'] }, { casing: 'snake' }),
+  ).toEqual(['--foo_bar', 'a,b'])
+  expect(
+    toArgs({ fooBar: [true, 'baz'] }, { casing: 'snake' }),
+  ).toEqual(['--foo_bar', '--foo_bar', 'baz'])
+})
