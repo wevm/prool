@@ -57,32 +57,33 @@ export function toArgs(
   } = {},
 ): string[] {
   const { arraySeparator = ',', casing = 'kebab' } = options
+  const separator = casing === 'kebab' ? '-' : '_'
   return Object.entries(obj).flatMap(([key, value]) => {
     if (value === undefined) return []
 
     if (Array.isArray(value)) {
       if (value[0] === true)
-        return [toFlagCase(key), ...toArgs({ [key]: value[1] }, options)]
+        return [
+          toFlagCase(key, separator),
+          ...toArgs({ [key]: value[1] }, options),
+        ]
       const arrayValue = (() => {
         if (arraySeparator === null) return value
         return value.join(arraySeparator)
       })()
 
-      return [toFlagCase(key), arrayValue].flat()
+      return [toFlagCase(key, separator), arrayValue].flat()
     }
 
     if (typeof value === 'object' && value !== null) {
       return Object.entries(value).flatMap(([subKey, subValue]) => {
         if (subValue === undefined) return []
-        const flag = toFlagCase(
-          `${key}.${subKey}`,
-          casing === 'kebab' ? '-' : '_',
-        )
+        const flag = toFlagCase(`${key}.${subKey}`, separator)
         return toArgs({ [flag.slice(2)]: subValue }, options)
       })
     }
 
-    const flag = toFlagCase(key, casing === 'kebab' ? '-' : '_')
+    const flag = toFlagCase(key, separator)
 
     if (value === false) return [flag, 'false']
     if (value === true) return [flag]
